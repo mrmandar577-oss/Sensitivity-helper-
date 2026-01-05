@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sensitivity Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 420px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: #22c55e;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .result {
+      background: #1e293b;
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    #copyBtn {
+      display: none;
+      margin-top: 10px;
+      background: #38bdf8;
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Gaming Sensitivity Helper</h1>
+
+    <select id="game">
+      <option value="">Select Game</option>
+      <option value="Free Fire">Free Fire</option>
+      <option value="BGMI">BGMI</option>
+    </select>
+
+    <select id="ram">
+      <option value="">Select RAM</option>
+      <option value="2GB">2 GB</option>
+      <option value="3GB">3 GB</option>
+      <option value="4GB">4 GB</option>
+      <option value="6GB">6 GB</option>
+      <option value="8GB+">8 GB+</option>
+    </select>
+
+    <button onclick="showSensitivity()">Get Sensitivity</button>
+
+    <div class="result" id="result"></div>
+    <button id="copyBtn" onclick="copyText()">Copy</button>
+  </div>
+
+  <script>
+    let copyData = "";
+
+    function showSensitivity() {
+      const game = document.getElementById("game").value;
+      const ram = document.getElementById("ram").value;
+      const result = document.getElementById("result");
+      const copyBtn = document.getElementById("copyBtn");
+
+      if (game === "" || ram === "") {
+        result.style.display = "none";
+        copyBtn.style.display = "none";
+        return;
+      }
+
+      copyData =
+        game + " Sensitivity\n" +
+        "General: 90\n" +
+        "Red Dot: 85\n" +
+        "2x Scope: 75\n" +
+        "4x Scope: 65\n" +
+        "AWM Scope: 45";
+
+      result.innerHTML =
+        "<h3>" + game + " Sensitivity</h3>" +
+        "<pre>" + copyData + "</pre>";
+
+      result.style.display = "block";
+      copyBtn.style.display = "block";
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(copyData);
+      alert("Copied");
+    }
+  </script>
+
+</body>
+</html>
